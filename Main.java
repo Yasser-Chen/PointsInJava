@@ -10,8 +10,8 @@ public class Main {
     public static void main(String[] args) {
 
         boolean youwantcontinue = true;
-        int p = 1;
-        Pnt centre = new Pnt(0, 0, "O");
+        int p;
+        Main.PntLinkedList.add(new Pnt(0, 0, "o"));
         while (youwantcontinue == true) {
             creatPnt();
             for (int i = 0; i < Pnt.numberofpoints; i++) {
@@ -19,6 +19,7 @@ public class Main {
             }
             System.out.println("Enter 0 to exit: ");
             p = inp.nextInt();
+            inp.nextLine(); // consume newline after nextInt
             if (p == 0) {
                 youwantcontinue = false;
             }
@@ -28,9 +29,10 @@ public class Main {
     static public boolean checknameRepeated(String Name) {
         boolean lkito = false;
         for (int i = 0; i < Pnt.numberofpoints; i++) {
-            if (PntLinkedList.get(i).getName() == Name) {
+            if (PntLinkedList.get(i).getName().equals(Name)) {
                 System.out.println("The name you entred is alredy tacken by another Point .");
                 lkito = true;
+                break;
             }
         }
         return lkito;
@@ -50,6 +52,7 @@ public class Main {
 
         System.out.println("Enter the Y of your Point:");
         b = Main.inp.nextInt();
+        inp.nextLine(); // consume newline after nextInt
 
         Main.PntLinkedList.add(new Pnt(a, b, NAme));
     }
